@@ -7,6 +7,7 @@ public enum ExceptionMessage {
     NOT_NUMBER("정수만 입력 가능합니다."),
     INVALID_LOTTO_SIZE("로또 번호는 6개여야 합니다."),
     NUMBER_OUT_OF_RANGE("로또 번호는 1부터 45 사이여야 합니다."),
+    DUPLICATED_LOTTO_NUMBER("로또 번호는 중복될 수 없습니다."),
     ;
 
     private final String message;

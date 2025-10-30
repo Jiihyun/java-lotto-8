@@ -19,6 +19,7 @@ public class Lotto {
     private void validate(List<Integer> numbers) {
         validateSize(numbers);
         validateNumberRange(numbers);
+        validateUniqueNumbers(numbers);
     }
 
     private void validateSize(List<Integer> numbers) {
@@ -40,5 +41,17 @@ public class Lotto {
 
     private boolean isOutOfRange(Integer number) {
         return number < MIN_NUMBER || number > MAX_NUMBER;
+    }
+
+    private void validateUniqueNumbers(List<Integer> numbers) {
+        if (isDuplicated(numbers)) {
+            throw new IllegalArgumentException(ExceptionMessage.DUPLICATED_LOTTO_NUMBER.getMessage());
+        }
+    }
+
+    private boolean isDuplicated(List<Integer> numbers) {
+        return numbers.stream()
+                .distinct()
+                .count() != numbers.size();
     }
 }
