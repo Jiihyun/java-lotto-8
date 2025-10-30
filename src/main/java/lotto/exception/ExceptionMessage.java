@@ -5,6 +5,7 @@ public enum ExceptionMessage {
 
     BLANK_INPUT("값을 입력하지 않으셨습니다."),
     NOT_NUMBER("정수만 입력 가능합니다."),
+    INVALID_LOTTO_SIZE("로또 번호는 6개여야 합니다."),
     ;
 
     private final String message;
