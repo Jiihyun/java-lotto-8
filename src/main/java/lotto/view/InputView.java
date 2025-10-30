@@ -1,10 +1,13 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.List;
 import lotto.exception.ExceptionMessage;
 import lotto.util.Parser;
 
 public final class InputView {
+
+    private static final String WINNING_NUMBER_DELIMITER = ",";
 
     private InputView() {
     }
@@ -13,6 +16,15 @@ public final class InputView {
         showMessage("구입금액을 입력해 주세요.");
         String input = readLine();
         return Parser.parseToInt(input);
+    }
+
+    public static List<Integer> readWinningNumbers() {
+        showMessage("당첨 번호를 입력해 주세요.");
+        String input = readLine();
+        List<String> winningNumbers = Parser.parseByDelimiter(input, WINNING_NUMBER_DELIMITER);
+        return winningNumbers.stream()
+                .map(Parser::parseToInt)
+                .toList();
     }
 
     private static void showMessage(String message) {
