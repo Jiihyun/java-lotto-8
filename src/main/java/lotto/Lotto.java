@@ -6,6 +6,8 @@ import lotto.exception.ExceptionMessage;
 public class Lotto {
 
     private static final int LOTTO_SIZE = 6;
+    private static final int MIN_NUMBER = 1;
+    private static final int MAX_NUMBER = 45;
 
     private final List<Integer> numbers;
 
@@ -16,6 +18,7 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         validateSize(numbers);
+        validateNumberRange(numbers);
     }
 
     private void validateSize(List<Integer> numbers) {
@@ -24,4 +27,18 @@ public class Lotto {
         }
     }
 
+    private void validateNumberRange(List<Integer> numbers) {
+        if (outOfRangeExists(numbers)) {
+            throw new IllegalArgumentException(ExceptionMessage.NUMBER_OUT_OF_RANGE.getMessage());
+        }
+    }
+
+    private boolean outOfRangeExists(List<Integer> numbers) {
+        return numbers.stream()
+                .anyMatch(this::isOutOfRange);
+    }
+
+    private boolean isOutOfRange(Integer number) {
+        return number < MIN_NUMBER || number > MAX_NUMBER;
+    }
 }
