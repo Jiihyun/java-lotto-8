@@ -27,6 +27,12 @@ public final class InputView {
                 .toList();
     }
 
+    public static int readBonusNumber() {
+        showMessage("보너스 번호를 입력해 주세요.");
+        String input = readLine();
+        return Parser.parseToInt(input);
+    }
+
     private static void showMessage(String message) {
         System.out.println(message);
     }
