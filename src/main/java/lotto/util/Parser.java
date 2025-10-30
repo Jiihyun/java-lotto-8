@@ -1,5 +1,7 @@
 package lotto.util;
 
+import java.util.Arrays;
+import java.util.List;
 import lotto.exception.ExceptionMessage;
 
 public final class Parser {
@@ -13,5 +15,10 @@ public final class Parser {
         } catch (NumberFormatException numberFormatException) {
             throw new IllegalArgumentException(ExceptionMessage.NOT_NUMBER.getMessage());
         }
+    }
+
+    public static List<String> parseByDelimiter(String expression, String delimiter) {
+        return Arrays.stream(expression.split(delimiter))
+                .toList();
     }
 }
