@@ -2,7 +2,6 @@ package lotto.domain;
 
 import java.util.EnumMap;
 import java.util.Map;
-import lotto.Lotto;
 import lotto.exception.ExceptionMessage;
 
 public class LottoMachine {
