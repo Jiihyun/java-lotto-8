@@ -7,6 +7,7 @@ import lotto.util.Parser;
 
 public final class InputView {
 
+    private static final String NEW_LINE = System.lineSeparator();
     private static final String WINNING_NUMBER_DELIMITER = ",";
 
     private InputView() {
@@ -19,7 +20,7 @@ public final class InputView {
     }
 
     public static List<Integer> readWinningNumbers() {
-        showMessage("당첨 번호를 입력해 주세요.");
+        showMessage(NEW_LINE + "당첨 번호를 입력해 주세요.");
         String input = readLine();
         List<String> winningNumbers = Parser.parseByDelimiter(input, WINNING_NUMBER_DELIMITER);
         return winningNumbers.stream()
@@ -28,7 +29,7 @@ public final class InputView {
     }
 
     public static int readBonusNumber() {
-        showMessage("보너스 번호를 입력해 주세요.");
+        showMessage(NEW_LINE + "보너스 번호를 입력해 주세요.");
         String input = readLine();
         return Parser.parseToInt(input);
     }
