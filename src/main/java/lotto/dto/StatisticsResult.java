@@ -2,6 +2,7 @@ package lotto.dto;
 
 import java.util.Map;
 import lotto.domain.Rank;
+import lotto.domain.RankStatistics;
 
 public record StatisticsResult(
         int matchingCountOfFifth,
@@ -11,7 +12,8 @@ public record StatisticsResult(
         int matchingCountOfFirst,
         double profit
 ) {
-    public static StatisticsResult from(Map<Rank, Integer> statistics, double profit) {
+    public static StatisticsResult from(RankStatistics rankStatistics, double profit) {
+        Map<Rank, Integer> statistics = rankStatistics.getStatistics();
         return new StatisticsResult(
                 statistics.get(Rank.FIFTH),
                 statistics.get(Rank.FOURTH),

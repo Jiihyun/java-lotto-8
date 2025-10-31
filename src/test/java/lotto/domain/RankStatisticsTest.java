@@ -7,22 +7,21 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class ProfitCalculatorTest {
+class RankStatisticsTest {
 
-    private ProfitCalculator profitCalculator;
+    private RankStatistics rankStatistics;
 
     @BeforeEach
     void setUp() {
-        profitCalculator = new ProfitCalculator();
+        rankStatistics = new RankStatistics(initStatistics());
     }
 
     @Test
     void test() {
         // given
-        Map<Rank, Integer> statistics = initStatistics();
         int purchasedAmount = 50_000;
         // when
-        double profit = profitCalculator.calculate(statistics, purchasedAmount);
+        double profit = rankStatistics.calculateProfitRate(purchasedAmount);
         // then
         assertThat(profit).isEqualTo(3010.0);
     }

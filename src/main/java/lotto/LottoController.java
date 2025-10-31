@@ -1,13 +1,11 @@
 package lotto;
 
 import java.util.List;
-import java.util.Map;
 import lotto.domain.LottoGenerator;
 import lotto.domain.LottoMachine;
 import lotto.domain.LottoStore;
 import lotto.domain.Lottos;
-import lotto.domain.ProfitCalculator;
-import lotto.domain.Rank;
+import lotto.domain.RankStatistics;
 import lotto.dto.PurchasedLottoResult;
 import lotto.dto.StatisticsResult;
 import lotto.util.InputHandler;
@@ -19,7 +17,7 @@ public class LottoController {
     public void run() {
         Lottos purchasedLottos = InputHandler.retryOnInvalidInput(this::purchaseLottos);
         LottoMachine lottoMachine = setupLottoMachine();
-        Map<Rank, Integer> statistics = lottoMachine.draw(purchasedLottos);
+        RankStatistics statistics = lottoMachine.draw(purchasedLottos);
         showStatistics(statistics, purchasedLottos);
     }
 
@@ -52,10 +50,9 @@ public class LottoController {
         return new LottoMachine(winningLotto, bonusNumber);
     }
 
-    private void showStatistics(Map<Rank, Integer> statistics, Lottos lottos) {
-        ProfitCalculator profitCalculator = new ProfitCalculator();
-        double profit = profitCalculator.calculate(statistics, lottos.getPurchasedQuantity() * 1000);
-        StatisticsResult statisticsResult = StatisticsResult.from(statistics, profit);
+    private void showStatistics(RankStatistics rankStatistics, Lottos lottos) {
+        double profit = rankStatistics.calculateProfitRate(lottos.getPurchasedAmount());
+        StatisticsResult statisticsResult = StatisticsResult.from(rankStatistics, profit);
         OutputView.showStatistics(statisticsResult);
     }
 }

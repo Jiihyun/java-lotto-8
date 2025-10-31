@@ -40,10 +40,10 @@ public class LottoMachine {
         }
     }
 
-    public Map<Rank, Integer> draw(Lottos lottos) {
+    public RankStatistics draw(Lottos lottos) {
         Map<Rank, Integer> statistics = initStatistics();
         saveRank(lottos, statistics);
-        return statistics;
+        return new RankStatistics(statistics);
     }
 
     private Map<Rank, Integer> initStatistics() {

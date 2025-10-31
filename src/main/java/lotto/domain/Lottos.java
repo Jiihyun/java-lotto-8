@@ -15,6 +15,10 @@ public class Lottos {
         return lottos.size();
     }
 
+    public int getPurchasedAmount() {
+        return getPurchasedQuantity() * LottoStore.LOTTO_PRICE;
+    }
+
     public List<Lotto> getLottos() {
         return List.copyOf(lottos);
     }

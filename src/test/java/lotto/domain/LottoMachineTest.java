@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertAll;
 
 import java.util.List;
-import java.util.Map;
 import lotto.Lotto;
 import lotto.exception.ExceptionMessage;
 import org.junit.jupiter.api.Test;
@@ -51,14 +50,14 @@ class LottoMachineTest {
                 )
         );
         // when
-        Map<Rank, Integer> statistics = lottoMachine.draw(lottos);
+        RankStatistics statistics = lottoMachine.draw(lottos);
         // then
         assertAll(
-                () -> assertThat(statistics).containsEntry(Rank.FIRST, 1),
-                () -> assertThat(statistics).containsEntry(Rank.SECOND, 0),
-                () -> assertThat(statistics).containsEntry(Rank.THIRD, 1),
-                () -> assertThat(statistics).containsEntry(Rank.FOURTH, 0),
-                () -> assertThat(statistics).containsEntry(Rank.FIFTH, 1)
+                () -> assertThat(statistics.getStatistics()).containsEntry(Rank.FIRST, 1),
+                () -> assertThat(statistics.getStatistics()).containsEntry(Rank.SECOND, 0),
+                () -> assertThat(statistics.getStatistics()).containsEntry(Rank.THIRD, 1),
+                () -> assertThat(statistics.getStatistics()).containsEntry(Rank.FOURTH, 0),
+                () -> assertThat(statistics.getStatistics()).containsEntry(Rank.FIFTH, 1)
         );
     }
 }

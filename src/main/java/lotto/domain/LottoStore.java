@@ -7,7 +7,7 @@ import lotto.exception.ExceptionMessage;
 
 public class LottoStore {
 
-    private static final int LOTTO_PRICE = 1_000;
+    public static final int LOTTO_PRICE = 1_000;
     private static final int LOTTO_PRICE_MIN_RANGE = 1_000;
     private static final int LOTTO_PRICE_MAX_RANGE = 100_000;
 
