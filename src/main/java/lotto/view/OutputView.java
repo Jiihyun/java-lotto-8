@@ -5,7 +5,7 @@ import lotto.dto.StatisticsResult;
 
 public final class OutputView {
 
-    private static final String ERROR_MESSAGE_PREFIX = "[ERROR]";
+    private static final String ERROR_MESSAGE_PREFIX = "[ERROR] ";
     private static final String NEW_LINE = System.lineSeparator();
     private static final String STATISTIC_FORMAT = """
             
@@ -39,7 +39,7 @@ public final class OutputView {
         ));
     }
 
-    public static void printError(String message) {
+    public static void showError(String message) {
         System.out.println(ERROR_MESSAGE_PREFIX + message);
     }
 }

@@ -13,7 +13,7 @@ public final class InputHandler {
             try {
                 return input.get();
             } catch (IllegalArgumentException e) {
-                OutputView.printError(e.getMessage());
+                OutputView.showError(e.getMessage());
             }
         }
     }
