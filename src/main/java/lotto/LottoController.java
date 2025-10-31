@@ -3,6 +3,7 @@ package lotto;
 import java.util.ArrayList;
 import java.util.List;
 import lotto.domain.LottoGenerator;
+import lotto.domain.LottoMachine;
 import lotto.domain.LottoStore;
 import lotto.domain.Lottos;
 import lotto.dto.LottoResult;
@@ -23,5 +24,10 @@ public class LottoController {
         PurchasedLottoResult purchasedLottoResult = new PurchasedLottoResult(lottoResults);
         int purchasedQuantity = lottos.getPurchasedQuantity();
         OutputView.showPurchasedLottos(purchasedQuantity, purchasedLottoResult);
+
+        List<Integer> winningNumbers = InputView.readWinningNumbers();
+        Lotto winningLotto = new Lotto(winningNumbers);
+        int bonusNumber = InputView.readBonusNumber();
+        LottoMachine lottoMachine = new LottoMachine(winningLotto, bonusNumber);
     }
 }
