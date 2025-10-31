@@ -17,7 +17,7 @@ public class LottoStore {
         this.lottoGenerator = lottoGenerator;
     }
 
-    public Lottos sell(int purchaseAmount) {
+    public Lottos issueTickets(int purchaseAmount) {
         validatePurchaseAmount(purchaseAmount);
         int lottoQuantity = purchaseAmount / LOTTO_PRICE;
         return createLottos(lottoQuantity);

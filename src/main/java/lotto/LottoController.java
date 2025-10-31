@@ -26,7 +26,7 @@ public class LottoController {
     private Lottos purchaseLottos() {
         int purchasedAmount = InputView.readPurchaseAmount();
         LottoStore lottoStore = new LottoStore(new LottoGenerator());
-        Lottos purchasedLottos = lottoStore.sell(purchasedAmount);
+        Lottos purchasedLottos = lottoStore.issueTickets(purchasedAmount);
         showPurchasedLottos(purchasedLottos);
         return purchasedLottos;
     }

@@ -21,10 +21,9 @@ class LottoStoreTest {
             "1_000, 1",
             "100_000, 100"
     })
-    void 받은_금액만큼_로또를_판매할_수_있다(int purchasedAmount, int expectedQuantity) {
-        // given
+    void 받은_금액만큼_로또_티켓을_발급할_수_있다(int purchasedAmount, int expectedQuantity) {
         // when
-        Lottos lottos = lottoStore.sell(purchasedAmount);
+        Lottos lottos = lottoStore.issueTickets(purchasedAmount);
         // then
         assertThat(lottos.getPurchasedQuantity()).isEqualTo(expectedQuantity);
     }
