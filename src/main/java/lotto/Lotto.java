@@ -61,6 +61,12 @@ public class Lotto {
         return numbers.contains(number);
     }
 
+    public int findMatchingCount(Lotto other) {
+        return (int) numbers.stream()
+                .filter(other::contains)
+                .count();
+    }
+
     public List<Integer> getNumbers() {
         return List.copyOf(numbers);
     }

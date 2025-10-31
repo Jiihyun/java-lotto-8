@@ -1,8 +1,11 @@
 package lotto.domain;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertAll;
 
 import java.util.List;
+import java.util.Map;
 import lotto.Lotto;
 import lotto.exception.ExceptionMessage;
 import org.junit.jupiter.api.Test;
@@ -32,5 +35,30 @@ class LottoMachineTest {
         assertThatThrownBy(() -> new LottoMachine(winningLotto, bonusNumber))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(ExceptionMessage.NUMBER_OUT_OF_RANGE.getMessage());
+    }
+
+    @Test
+    void 로또를_추첨할_수_있다() {
+        // given
+        Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        int bonusNumber = 9;
+        LottoMachine lottoMachine = new LottoMachine(winningLotto, bonusNumber);
+        Lottos lottos = new Lottos(
+                List.of(
+                        new Lotto(List.of(1, 2, 3, 4, 5, 6)),
+                        new Lotto(List.of(1, 2, 3, 7, 8, 9)),
+                        new Lotto(List.of(1, 2, 3, 4, 5, 8))
+                )
+        );
+        // when
+        Map<Rank, Integer> statistics = lottoMachine.draw(lottos);
+        // then
+        assertAll(
+                () -> assertThat(statistics).containsEntry(Rank.FIRST, 1),
+                () -> assertThat(statistics).containsEntry(Rank.SECOND, 0),
+                () -> assertThat(statistics).containsEntry(Rank.THIRD, 1),
+                () -> assertThat(statistics).containsEntry(Rank.FOURTH, 0),
+                () -> assertThat(statistics).containsEntry(Rank.FIFTH, 1)
+        );
     }
 }
