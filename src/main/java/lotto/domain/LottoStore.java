@@ -1,5 +1,8 @@
 package lotto.domain;
 
+import java.util.List;
+import java.util.stream.IntStream;
+import lotto.Lotto;
 import lotto.exception.ExceptionMessage;
 
 public class LottoStore {
@@ -8,8 +11,16 @@ public class LottoStore {
     private static final int LOTTO_PRICE_MIN_RANGE = 1_000;
     private static final int LOTTO_PRICE_MAX_RANGE = 100_000;
 
-    public void sell(int purchaseAmount) {
+    private final LottoGenerator lottoGenerator;
+
+    public LottoStore(LottoGenerator lottoGenerator) {
+        this.lottoGenerator = lottoGenerator;
+    }
+
+    public Lottos sell(int purchaseAmount) {
         validatePurchaseAmount(purchaseAmount);
+        int lottoQuantity = purchaseAmount / LOTTO_PRICE;
+        return createLottos(lottoQuantity);
     }
 
     private void validatePurchaseAmount(int purchaseAmount) {
@@ -35,5 +46,12 @@ public class LottoStore {
 
     private boolean isOutOfRange(int purchaseAmount) {
         return purchaseAmount < LOTTO_PRICE_MIN_RANGE || purchaseAmount > LOTTO_PRICE_MAX_RANGE;
+    }
+
+    private Lottos createLottos(int lottoQuantity) {
+        List<Lotto> lottos = IntStream.range(0, lottoQuantity)
+                .mapToObj(quantity -> lottoGenerator.generate())
+                .toList();
+        return new Lottos(lottos);
     }
 }
