@@ -56,4 +56,8 @@ public class Lotto {
                 .distinct()
                 .count() != numbers.size();
     }
+
+    public List<Integer> getNumbers() {
+        return List.copyOf(numbers);
+    }
 }
