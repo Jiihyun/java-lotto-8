@@ -29,15 +29,14 @@ public final class OutputView {
     }
 
     public static void showStatistics(StatisticsResult statisticsResult) {
-        System.out.println(
-                STATISTIC_FORMAT.formatted(
-                        statisticsResult.matchingCountOfFifth(),
-                        statisticsResult.matchingCountOfFourth(),
-                        statisticsResult.matchingCountOfThird(),
-                        statisticsResult.matchingCountOfSecond(),
-                        statisticsResult.matchingCountOfFirst(),
-                        statisticsResult.profit()
-                ));
+        System.out.println(STATISTIC_FORMAT.formatted(
+                statisticsResult.matchingCountOfFifth(),
+                statisticsResult.matchingCountOfFourth(),
+                statisticsResult.matchingCountOfThird(),
+                statisticsResult.matchingCountOfSecond(),
+                statisticsResult.matchingCountOfFirst(),
+                statisticsResult.profit()
+        ));
     }
 
     public static void printError(String message) {
