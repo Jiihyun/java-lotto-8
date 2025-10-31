@@ -1,6 +1,5 @@
 package lotto;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -10,7 +9,6 @@ import lotto.domain.LottoStore;
 import lotto.domain.Lottos;
 import lotto.domain.ProfitCalculator;
 import lotto.domain.Rank;
-import lotto.dto.LottoResult;
 import lotto.dto.PurchasedLottoResult;
 import lotto.dto.StatisticsResult;
 import lotto.view.InputView;
@@ -19,38 +17,37 @@ import lotto.view.OutputView;
 public class LottoController {
 
     public void run() {
-        Lottos lottos = retryOnInvalidInput(LottoController::purchaseLottos);
-        showPurchasedLottos(lottos);
-
-        Lotto winningLotto = retryOnInvalidInput(LottoController::readWinningNumbers);
-        LottoMachine lottoMachine = retryOnInvalidInput(() -> readBonusNumber(winningLotto));
-
-        Map<Rank, Integer> statistics = lottoMachine.draw(lottos);
-        showStatistics(statistics, lottos);
+        Lottos purchasedLottos = retryOnInvalidInput(this::purchaseLottos);
+        LottoMachine lottoMachine = setupLottoMachine();
+        Map<Rank, Integer> statistics = lottoMachine.draw(purchasedLottos);
+        showStatistics(statistics, purchasedLottos);
     }
 
-    private static Lottos purchaseLottos() {
+    private Lottos purchaseLottos() {
         int purchasedAmount = InputView.readPurchaseAmount();
         LottoStore lottoStore = new LottoStore(new LottoGenerator());
-        return lottoStore.sell(purchasedAmount);
+        Lottos purchasedLottos = lottoStore.sell(purchasedAmount);
+        showPurchasedLottos(purchasedLottos);
+        return purchasedLottos;
     }
 
     private void showPurchasedLottos(Lottos lottos) {
-        List<LottoResult> lottoResults = new ArrayList<>();
-        for (Lotto lotto : lottos.getLottos()) {
-            lottoResults.add(LottoResult.from(lotto));
-        }
-        PurchasedLottoResult purchasedLottoResult = new PurchasedLottoResult(lottoResults);
         int purchasedQuantity = lottos.getPurchasedQuantity();
+        PurchasedLottoResult purchasedLottoResult = PurchasedLottoResult.from(lottos);
         OutputView.showPurchasedLottos(purchasedQuantity, purchasedLottoResult);
     }
 
-    private static Lotto readWinningNumbers() {
+    private LottoMachine setupLottoMachine() {
+        Lotto winningLotto = retryOnInvalidInput(this::readWinningNumbers);
+        return retryOnInvalidInput(() -> readBonusNumber(winningLotto));
+    }
+
+    private Lotto readWinningNumbers() {
         List<Integer> winningNumbers = InputView.readWinningNumbers();
         return new Lotto(winningNumbers);
     }
 
-    private static LottoMachine readBonusNumber(Lotto winningLotto) {
+    private LottoMachine readBonusNumber(Lotto winningLotto) {
         int bonusNumber = InputView.readBonusNumber();
         return new LottoMachine(winningLotto, bonusNumber);
     }
