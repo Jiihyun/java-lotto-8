@@ -6,9 +6,6 @@ import lotto.exception.ExceptionMessage;
 
 public class LottoMachine {
 
-    private static final int MIN_NUMBER = 1;
-    private static final int MAX_NUMBER = 45;
-
     private final Lotto winningLotto;
     private final int bonusNumber;
 
@@ -30,7 +27,7 @@ public class LottoMachine {
     }
 
     private boolean isOutOfRange(Integer number) {
-        return number < MIN_NUMBER || number > MAX_NUMBER;
+        return number < Lotto.MIN_NUMBER || number > Lotto.MAX_NUMBER;
     }
 
     private void validateUniqueNumbers(Lotto winningLotto, int bonusNumber) {
