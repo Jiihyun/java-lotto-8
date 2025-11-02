@@ -16,12 +16,12 @@ public enum Rank {
 
     private final int matchingCount;
     private final int prizeAmount;
-    private final boolean requireBonusNumber;
+    private final boolean requiresBonusNumber;
 
-    Rank(int matchingCount, int prizeAmount, boolean requireBonusNumber) {
+    Rank(int matchingCount, int prizeAmount, boolean requiresBonusNumber) {
         this.matchingCount = matchingCount;
         this.prizeAmount = prizeAmount;
-        this.requireBonusNumber = requireBonusNumber;
+        this.requiresBonusNumber = requiresBonusNumber;
     }
 
     public static Rank findRank(int matchingCount, boolean hasBonusNumber) {
@@ -39,7 +39,15 @@ public enum Rank {
                 && hasBonusNumber;
     }
 
+    public int getMatchingCount() {
+        return matchingCount;
+    }
+
     public int getPrizeAmount() {
         return prizeAmount;
+    }
+
+    public boolean requiresBonusNumber() {
+        return requiresBonusNumber;
     }
 }
