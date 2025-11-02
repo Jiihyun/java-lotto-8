@@ -41,13 +41,10 @@ class LottoMachineTest {
         Lotto winningLotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
         int bonusNumber = 9;
         LottoMachine lottoMachine = new LottoMachine(winningLotto, bonusNumber);
-        Lottos lottos = new Lottos(
-                List.of(
-                        new Lotto(List.of(1, 2, 3, 4, 5, 6)),
-                        new Lotto(List.of(1, 2, 3, 7, 8, 9)),
-                        new Lotto(List.of(1, 2, 3, 4, 5, 8))
-                )
-        );
+
+        Lotto thirdRankLotto = new Lotto(List.of(1, 2, 3, 4, 5, 8));
+        Lotto fifthRankLotto = new Lotto(List.of(1, 2, 3, 7, 8, 9));
+        Lottos lottos = new Lottos(List.of(winningLotto, fifthRankLotto, thirdRankLotto));
         // when
         RankStatistics statistics = lottoMachine.draw(lottos);
         // then
