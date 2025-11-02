@@ -1,6 +1,6 @@
 package lotto.view;
 
-import lotto.dto.PurchasedLottoResult;
+import lotto.dto.LottosResult;
 import lotto.dto.StatisticsResult;
 
 public final class OutputView {
@@ -11,9 +11,9 @@ public final class OutputView {
     private OutputView() {
     }
 
-    public static void showPurchasedLottos(int lottoQuantity, PurchasedLottoResult purchasedLottoResult) {
+    public static void showPurchasedLottos(int lottoQuantity, LottosResult lottosResult) {
         showMessage(NEW_LINE + lottoQuantity + "개를 구매했습니다.");
-        purchasedLottoResult.purchasedLottos()
+        lottosResult.purchasedLottos()
                 .forEach(lottoResult -> showMessage(lottoResult.numbers()));
     }
 

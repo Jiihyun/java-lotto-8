@@ -7,7 +7,7 @@ import lotto.domain.LottoStore;
 import lotto.domain.Lottos;
 import lotto.domain.RankStatistics;
 import lotto.domain.lottogenerator.RandomLottoGenerator;
-import lotto.dto.PurchasedLottoResult;
+import lotto.dto.LottosResult;
 import lotto.dto.StatisticsResult;
 import lotto.util.InputHandler;
 import lotto.view.InputView;
@@ -32,8 +32,8 @@ public class LottoGame {
 
     private void showPurchasedLottos(Lottos lottos) {
         int purchasedQuantity = lottos.getPurchasedQuantity();
-        PurchasedLottoResult purchasedLottoResult = PurchasedLottoResult.from(lottos);
-        OutputView.showPurchasedLottos(purchasedQuantity, purchasedLottoResult);
+        LottosResult lottosResult = LottosResult.from(lottos);
+        OutputView.showPurchasedLottos(purchasedQuantity, lottosResult);
     }
 
     private LottoMachine setupLottoMachine() {
