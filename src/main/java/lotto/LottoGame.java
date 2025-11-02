@@ -13,7 +13,7 @@ import lotto.util.InputHandler;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
-public class LottoController {
+public class LottoGame {
 
     public void run() {
         Lottos purchasedLottos = InputHandler.retryOnInvalidInput(this::purchaseLottos);
