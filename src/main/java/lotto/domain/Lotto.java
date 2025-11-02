@@ -1,6 +1,8 @@
 package lotto.domain;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import lotto.exception.ExceptionMessage;
 
 public class Lotto {
@@ -31,12 +33,12 @@ public class Lotto {
     }
 
     private void validateNumberRange(List<Integer> numbers) {
-        if (outOfRangeExists(numbers)) {
+        if (existsOutOfRange(numbers)) {
             throw new IllegalArgumentException(ExceptionMessage.NUMBER_OUT_OF_RANGE.getMessage());
         }
     }
 
-    private boolean outOfRangeExists(List<Integer> numbers) {
+    private boolean existsOutOfRange(List<Integer> numbers) {
         return numbers.stream()
                 .anyMatch(this::isOutOfRange);
     }
@@ -52,9 +54,8 @@ public class Lotto {
     }
 
     private boolean isDuplicated(List<Integer> numbers) {
-        return numbers.stream()
-                .distinct()
-                .count() != numbers.size();
+        Set<Integer> uniqueNumbers = new HashSet<>(numbers);
+        return uniqueNumbers.size() != numbers.size();
     }
 
     public boolean contains(int number) {
