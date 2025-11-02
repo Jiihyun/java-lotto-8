@@ -2,11 +2,11 @@ package lotto;
 
 import java.util.List;
 import lotto.domain.Lotto;
-import lotto.domain.LottoGenerator;
 import lotto.domain.LottoMachine;
 import lotto.domain.LottoStore;
 import lotto.domain.Lottos;
 import lotto.domain.RankStatistics;
+import lotto.domain.lottoGenerator.RandomLottoGenerator;
 import lotto.dto.PurchasedLottoResult;
 import lotto.dto.StatisticsResult;
 import lotto.util.InputHandler;
@@ -24,7 +24,7 @@ public class LottoController {
 
     private Lottos purchaseLottos() {
         int purchasedAmount = InputView.readPurchaseAmount();
-        LottoStore lottoStore = new LottoStore(new LottoGenerator());
+        LottoStore lottoStore = new LottoStore(new RandomLottoGenerator());
         Lottos purchasedLottos = lottoStore.issueTickets(purchasedAmount);
         showPurchasedLottos(purchasedLottos);
         return purchasedLottos;

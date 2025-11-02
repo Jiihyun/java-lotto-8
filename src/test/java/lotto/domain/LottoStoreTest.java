@@ -2,6 +2,7 @@ package lotto.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import lotto.domain.lottoGenerator.RandomLottoGenerator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -12,7 +13,7 @@ class LottoStoreTest {
 
     @BeforeEach
     void setUp() {
-        lottoStore = new LottoStore(new LottoGenerator());
+        lottoStore = new LottoStore(new RandomLottoGenerator());
     }
 
     @ParameterizedTest
