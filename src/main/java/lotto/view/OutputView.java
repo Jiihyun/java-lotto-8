@@ -1,5 +1,6 @@
 package lotto.view;
 
+import lotto.domain.Rank;
 import lotto.dto.LottosResult;
 import lotto.dto.StatisticsResult;
 
@@ -19,8 +20,8 @@ public final class OutputView {
 
     public static void showStatistics(StatisticsResult statisticsResult) {
         showMessage(NEW_LINE + "당첨 통계" + NEW_LINE + "---");
-        for (DisplayRank displayRank : DisplayRank.ordered()) {
-            showMessage(displayRank.formatLine(statisticsResult.matchingCounts().get(displayRank.rank())));
+        for (Rank rank : RankFormatter.orderedRanks()) {
+            showMessage(RankFormatter.formatLine(rank, statisticsResult.matchingCounts().get(rank)));
         }
         showMessage("총 수익률은 %,.1f%%입니다.".formatted(statisticsResult.profit()));
     }
