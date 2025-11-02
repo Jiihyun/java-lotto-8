@@ -6,7 +6,7 @@ import lotto.domain.LottoMachine;
 import lotto.domain.LottoStore;
 import lotto.domain.Lottos;
 import lotto.domain.RankStatistics;
-import lotto.domain.lottoGenerator.RandomLottoGenerator;
+import lotto.domain.lottogenerator.RandomLottoGenerator;
 import lotto.dto.PurchasedLottoResult;
 import lotto.dto.StatisticsResult;
 import lotto.util.InputHandler;
