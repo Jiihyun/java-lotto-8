@@ -28,5 +28,4 @@ class LottoStoreTest {
         // then
         assertThat(lottos.getPurchasedQuantity()).isEqualTo(expectedQuantity);
     }
-
 }
