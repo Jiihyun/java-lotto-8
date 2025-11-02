@@ -25,11 +25,11 @@ public final class OutputView {
         showMessage("총 수익률은 %,.1f%%입니다.".formatted(statisticsResult.profit()));
     }
 
-    public static <T> void showMessage(T message) {
-        System.out.println(message);
-    }
-
     public static void showError(String message) {
         showMessage(ERROR_MESSAGE_PREFIX + message);
+    }
+
+    private static <T> void showMessage(T message) {
+        System.out.println(message);
     }
 }
