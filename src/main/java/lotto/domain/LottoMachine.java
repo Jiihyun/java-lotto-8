@@ -1,7 +1,5 @@
 package lotto.domain;
 
-import java.util.EnumMap;
-import java.util.Map;
 import lotto.exception.ExceptionMessage;
 
 public class LottoMachine {
@@ -37,26 +35,17 @@ public class LottoMachine {
     }
 
     public RankStatistics draw(Lottos lottos) {
-        Map<Rank, Integer> statistics = initStatistics();
-        saveRank(lottos, statistics);
-        return new RankStatistics(statistics);
+        RankStatistics rankStatistics = new RankStatistics();
+        saveRank(lottos, rankStatistics);
+        return rankStatistics;
     }
 
-    private Map<Rank, Integer> initStatistics() {
-        Map<Rank, Integer> statistics = new EnumMap<>(Rank.class);
-
-        for (Rank rank : Rank.values()) {
-            statistics.put(rank, 0);
-        }
-        return statistics;
-    }
-
-    private void saveRank(Lottos lottos, Map<Rank, Integer> statistics) {
+    private void saveRank(Lottos lottos, RankStatistics statistics) {
         for (Lotto lotto : lottos.getLottos()) {
             int matchingCount = lotto.findMatchingCount(winningLotto);
             boolean hasBonusNumber = lotto.contains(bonusNumber);
             Rank rank = Rank.findRank(matchingCount, hasBonusNumber);
-            statistics.put(rank, statistics.getOrDefault(rank, 0) + 1);
+            statistics.add(rank);
         }
     }
 }

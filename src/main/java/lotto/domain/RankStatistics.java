@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.EnumMap;
 import java.util.Map;
 
 public class RankStatistics {
@@ -8,8 +9,15 @@ public class RankStatistics {
 
     private final Map<Rank, Integer> statistics;
 
-    public RankStatistics(Map<Rank, Integer> statistics) {
-        this.statistics = statistics;
+    public RankStatistics() {
+        this.statistics = new EnumMap<>(Rank.class);
+        for (Rank rank : Rank.values()) {
+            statistics.put(rank, 0);
+        }
+    }
+
+    public void add(Rank rank) {
+        statistics.put(rank, statistics.getOrDefault(rank, 0) + 1);
     }
 
     public double calculateProfitRate(int purchasedAmount) {
