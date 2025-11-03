@@ -11,4 +11,8 @@ public record LottosResult(List<LottoResult> purchasedLottos) {
                 .toList();
         return new LottosResult(results);
     }
+
+    public LottosResult {
+        purchasedLottos = List.copyOf(purchasedLottos);
+    }
 }

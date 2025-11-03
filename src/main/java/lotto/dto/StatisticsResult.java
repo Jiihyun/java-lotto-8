@@ -12,4 +12,8 @@ public record StatisticsResult(
         Map<Rank, Integer> statistics = rankStatistics.getStatistics();
         return new StatisticsResult(statistics, profit);
     }
+
+    public StatisticsResult {
+        matchingCounts = Map.copyOf(matchingCounts);
+    }
 }
